@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTTP Tracker V3</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    /* Tab-specific overrides */
+    body {
+      width: 100%;
+      height: 100vh;
+      min-width: 100%;
+      min-height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>HTTP Tracker V3</h1>
+      <div class="header-actions">
+        <button id="clearBtn" class="btn btn-icon" title="Clear all requests">
+          🗑️
+        </button>
+        <button id="settingsBtn" class="btn btn-icon" title="Settings">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- Filters Section -->
+    <div class="filters">
+      <input 
+        type="text" 
+        id="filterInput" 
+        class="filter-input" 
+        placeholder="Filter by URL, domain, or type..."
+        title="Filter requests by URL, domain, method, or type"
+      >
+      <button id="findBtn" class="btn btn-sm" title="Find text in details">🔍 Find</button>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-label">Total:</span>
+        <span id="totalCount" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Filtered:</span>
+        <span id="filteredCount" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Status:</span>
+        <span class="stat-value tracking-active">🟢 Active</span>
+      </div>
+    </div>
+
+    <!-- Request List -->
+    <div class="requests-container">
+      <div id="requestsList" class="requests-list">
+        <div class="empty-state">
+          <p>No requests captured yet</p>
+          <small>Browse the web to see network traffic</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Request Details Panel -->
+    <div id="detailsPanel" class="details-panel hidden">
+      <div class="details-header">
+        <h3>Request Details</h3>
+        <div class="details-actions">
+          <button id="deleteCookiesBtn" class="btn btn-sm" title="Delete all cookies for this domain">
+            🗑️ Delete Cookies
+          </button>
+          <button id="deleteRequestBtn" class="btn btn-sm btn-danger" title="Delete this request">
+            ❌ Delete
+          </button>
+          <button id="closeDetailsBtn" class="btn btn-sm btn-close" title="Close panel">
+            ✖ Close
+          </button>
+        </div>
+      </div>
+      
+      <div class="details-content">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="response">Response</button>
+          <button class="tab-btn" data-tab="request">Request</button>
+          <button class="tab-btn" data-tab="general">General</button>
+          <button class="tab-btn" data-tab="cookies">Cookies</button>
+          <button class="tab-btn" data-tab="body">Body</button>
+        </div>
+        
+        <div class="tab-content">
+          <div id="responseTab" class="tab-pane active"></div>
+          <div id="requestTab" class="tab-pane"></div>
+          <div id="generalTab" class="tab-pane"></div>
+          <div id="cookiesTab" class="tab-pane"></div>
+          <div id="bodyTab" class="tab-pane"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Find Dialog -->
+  <div id="findDialog" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Find Text</h3>
+        <button id="closeFindBtn" class="btn btn-icon">✖</button>
+      </div>
+      <div class="modal-body">
+        <input 
+          type="text" 
+          id="findTextInput" 
+          class="filter-input" 
+          placeholder="Enter text to search..."
+        >
+        <div id="findResults" class="find-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
